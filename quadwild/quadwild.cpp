@@ -78,7 +78,7 @@ int actual_main(int argc, char* argv[])
     auto meshFilenamePrefix = std::string(meshFilename.begin(), meshFilename.end() - 4);
 
     int stopAfterStep = 3;
-    if (argc >= 2) {
+    if (argc >= 3) {
         stopAfterStep = std::atoi(argv[2]);
         if (stopAfterStep < 1 || stopAfterStep > 3) {
             std::cerr << "unknown step '" << argv[2]
