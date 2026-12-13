@@ -625,7 +625,7 @@ public:
 
     ScalarType Volume()const
     {
-        ScalarType Vol;
+        ScalarType Vol=0;
         for (size_t i=0;i<face.size();i++)
             Vol+=SignedVolume(i);
 
