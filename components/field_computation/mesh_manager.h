@@ -745,6 +745,12 @@ public:
             RemPar.targetAspect = BPar.remesher_aspect_ratio;
             RemPar.targetDeltaFN= BPar.remesher_termination_delta;
             RemPar.surfDistCheck = BPar.surf_dist_check;
+            // Between its passes the remesher clears every feature edge whose
+            // faces meet at less than creaseAngle. Features that were given
+            // (a .sharp file) rather than found by angle are the caller's
+            // choice, and are kept whatever their angle: 0 turns that off.
+            if (!BPar.UpdateSharp)
+                RemPar.creaseAngle = 0;
 
             //AutoRemesher<MeshType>::Remesh2(mesh,RemPar);
             AutoRemesher<MeshType>::RemeshAdapt(mesh,RemPar);
