@@ -27,6 +27,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 #include <iostream>
 #include <fstream>
 #include <algorithm>
+#include <stdexcept>
 #include "assert.h"
 
 std::vector<std::vector<size_t>> loadPatches(const std::string& filename)
@@ -37,8 +38,7 @@ std::vector<std::vector<size_t>> loadPatches(const std::string& filename)
     input.open(filename.c_str());
     if (!input.is_open())
     {
-        std::cout<<"ERROR LOADING PATCH FILE"<<std::endl;
-        exit(0);
+        throw std::runtime_error("cannot open the patch file '" + filename + "'");
     }
 
     size_t numFaces;
@@ -76,8 +76,7 @@ std::vector<std::vector<size_t>> loadCorners(const std::string& filename)
     input.open(filename.c_str());
     if (!input.is_open())
     {
-        std::cout<<"ERROR LOADING CORNERS FILE"<<std::endl;
-        exit(0);
+        throw std::runtime_error("cannot open the corners file '" + filename + "'");
     }
 
     size_t numPartitions;
@@ -116,8 +115,7 @@ std::vector<std::pair<size_t,size_t> > LoadFeatures(const std::string &filename)
     f=fopen(filename.c_str(),"rt");
     if (f==NULL)
     {
-        std::cout<<"ERROR LOADING FEATURES FILE"<<std::endl;
-        exit(0);
+        throw std::runtime_error("cannot open the features file '" + filename + "'");
     }
 
     int numFeatures;
@@ -142,8 +140,7 @@ std::vector<size_t> loadFeatureCorners(const std::string &filename)
     f=fopen(filename.c_str(),"rt");
     if (f==NULL)
     {
-        std::cout<<"ERROR LOADING FEATURES FILE"<<std::endl;
-        exit(0);
+        throw std::runtime_error("cannot open the features file '" + filename + "'");
     }
 
     int numFeaturesC;
