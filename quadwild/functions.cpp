@@ -27,8 +27,7 @@ inline void remeshAndField(
         bool loaded=trimesh.LoadSharpFeatures(sharpFilename);
         if (!loaded)
         {
-            std::cout<<"ERROR: Wrong Sharp Feature File"<<std::endl;
-            exit(0);
+            throw std::runtime_error("cannot load the sharp features '" + sharpFilename + "'");
         }
         std::cout<<"Sharp Feature Length:"<<trimesh.SharpLenght()<<std::endl;
     }

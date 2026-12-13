@@ -143,8 +143,7 @@ int actual_main(int argc, char* argv[])
 
     if (!loaded)
     {
-        std::cout<<"Wrong mesh filename"<<std::endl;
-        exit(0);
+        throw std::runtime_error("cannot load the mesh '" + meshFilename + "'");
     }
 
     std::cout<<"Loaded "<<trimesh.fn<<" faces and "<<trimesh.vn<<" vertices"<<std::endl;
@@ -158,7 +157,9 @@ int actual_main(int argc, char* argv[])
     std::cout<<std::endl<<"--------------------- 2 - Tracing ---------------------"<<std::endl;
 
     meshFilenamePrefix += "_rem";
-    trace(meshFilenamePrefix, traceTrimesh);
+    if (!trace(meshFilenamePrefix, traceTrimesh)) {
+        throw std::runtime_error("tracing failed");
+    }
     if (stopAfterStep == 2) {
         return 0;
     }
