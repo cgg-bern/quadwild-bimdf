@@ -18,6 +18,7 @@ struct Parameters {
         sharpAngle(35),
         alpha(0.02),
         scaleFact(1),
+        remeshEdgeLength(0),
         hasFeature(false),
         hasField(false)
     {
@@ -28,6 +29,7 @@ struct Parameters {
     float sharpAngle;
     float alpha;
     float scaleFact;
+    float remeshEdgeLength;
     bool hasFeature;
     bool hasField;
 };
