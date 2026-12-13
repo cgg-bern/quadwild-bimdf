@@ -45,6 +45,12 @@ the output from the main quadwild binary.
 
 We included sample config files in `config/`. To improve output quality, adjust them to your needs :)
 
+A `prep_config` file may end with one more line, `remesh_edge_length <length>`: the edge length the remesh
+(`do_remesh 1`) aims at, in the units of the mesh. By default (0) it is chosen from the mesh's area and shape, for at
+least 10,000 triangles whatever the size of the quads; set it to about the quad size when the quads are much smaller
+than that, so that they follow the surface rather than the remesh's facets. A finer remesh takes longer: the
+remesh, the field and the tracing grow with the number of triangles.
+
 
 ## Container-based building and usage with podman
 

@@ -393,6 +393,7 @@ public:
             par.targetEdgeLen = edgeL;
 
         para.SetTargetLen(par.targetEdgeLen);
+        std::cout << "Remeshing to an edge length of " << par.targetEdgeLen << std::endl;
 
 
         std::cout << "Before Remeshing - faces: " << m.FN() << " quality: " <<  computeAR(m) << std::endl;
