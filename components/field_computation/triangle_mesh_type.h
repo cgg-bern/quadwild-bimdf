@@ -367,15 +367,37 @@ public:
         FILE *f=fopen(filename.c_str(),"rt");
         if (f==NULL)return false;
         int Num;
-        fscanf(f,"%d/n",&Num);
+        if ((fscanf(f,"%d/n",&Num)!=1)||(Num<0))
+        {
+            std::cerr<<filename<<" does not start with the number of records in it"<<std::endl;
+            fclose(f);
+            return false;
+        }
 
         for (size_t i=0;i<Num;i++)
         {
             int TypeSh,IndexF,IndexE;
-            fscanf(f,"%d,%d,%d,/n",&TypeSh,&IndexF,&IndexE);
-            assert((TypeSh==0)||(TypeSh==1));
-            assert((IndexE>=0)&&(IndexE<3));
-            assert((IndexF>=0)&&(IndexF<face.size()));
+            // Checked here rather than by assert, which a release build
+            // leaves out: a record naming a triangle or an edge the mesh does
+            // not have would be written out of bounds.
+            int Read=fscanf(f,"%d,%d,%d,/n",&TypeSh,&IndexF,&IndexE);
+            if (Read==EOF)
+            {
+                std::cerr<<filename<<" says it has "<<Num<<" records, and has "<<i<<std::endl;
+                fclose(f);
+                return false;
+            }
+            if ((Read!=3)||
+                ((TypeSh!=0)&&(TypeSh!=1))||
+                (IndexE<0)||(IndexE>=3)||
+                (IndexF<0)||((size_t)IndexF>=face.size()))
+            {
+                std::cerr<<filename<<", record "<<(i+1)<<" of "<<Num
+                         <<": not a record of this mesh, which is kind (0 or 1),"
+                         <<" triangle (below "<<face.size()<<"), edge (0, 1 or 2)"<<std::endl;
+                fclose(f);
+                return false;
+            }
             if (TypeSh==0)
                 face[IndexF].FKind[IndexE]=ETConcave;
             else
@@ -603,7 +625,7 @@ public:
 
     ScalarType Volume()const
     {
-        ScalarType Vol;
+        ScalarType Vol=0;
         for (size_t i=0;i<face.size();i++)
             Vol+=SignedVolume(i);
 

@@ -14,6 +14,7 @@ inline void remeshAndField(
     BPar.remesher_aspect_ratio=0.35; // from field_computation/basic_setup*.txt
     BPar.remesher_iterations=15;
     BPar.remesher_termination_delta=10000;
+    BPar.remesher_edge_length=parameters.remeshEdgeLength;
     BPar.SharpFactor=6;
     BPar.sharp_feature_thr=parameters.sharpAngle;
     BPar.surf_dist_check=true;
@@ -27,8 +28,7 @@ inline void remeshAndField(
         bool loaded=trimesh.LoadSharpFeatures(sharpFilename);
         if (!loaded)
         {
-            std::cout<<"ERROR: Wrong Sharp Feature File"<<std::endl;
-            exit(0);
+            throw std::runtime_error("cannot load the sharp features '" + sharpFilename + "'");
         }
         std::cout<<"Sharp Feature Length:"<<trimesh.SharpLenght()<<std::endl;
     }
@@ -246,6 +246,11 @@ inline bool loadConfigFile(const std::string& filename, Parameters& parameters)
     fscanf(f,"alpha %f\n",&parameters.alpha);
 
     fscanf(f,"scaleFact %f\n",&parameters.scaleFact);
+
+    // Optional, and last so that older setup files still read: the edge
+    // length the remesh aims at, in the mesh's units. 0 (the default) has
+    // the remesher choose one from the mesh's area and shape.
+    fscanf(f,"remesh_edge_length %f\n",&parameters.remeshEdgeLength);
 
     fclose(f);
 

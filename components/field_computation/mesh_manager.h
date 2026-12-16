@@ -717,6 +717,8 @@ public:
         size_t remesher_iterations=15;
         ScalarType remesher_aspect_ratio=0.3;
         ScalarType remesher_termination_delta = 10000;
+        // The edge length the remesh aims at; 0 lets it choose (ExpectedEdgeL).
+        ScalarType remesher_edge_length = 0;
     };
 
     static void BatchProcess(MeshType &mesh,BatchParam &BPar,
@@ -739,9 +741,16 @@ public:
         {
             typename AutoRemesher<MeshType>::Params RemPar;
             RemPar.iterations   = BPar.remesher_iterations;
+            RemPar.targetEdgeLen = BPar.remesher_edge_length;
             RemPar.targetAspect = BPar.remesher_aspect_ratio;
             RemPar.targetDeltaFN= BPar.remesher_termination_delta;
             RemPar.surfDistCheck = BPar.surf_dist_check;
+            // Between its passes the remesher clears every feature edge whose
+            // faces meet at less than creaseAngle. Features that were given
+            // (a .sharp file) rather than found by angle are the caller's
+            // choice, and are kept whatever their angle: 0 turns that off.
+            if (!BPar.UpdateSharp)
+                RemPar.creaseAngle = 0;
 
             //AutoRemesher<MeshType>::Remesh2(mesh,RemPar);
             AutoRemesher<MeshType>::RemeshAdapt(mesh,RemPar);

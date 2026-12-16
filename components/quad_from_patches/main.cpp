@@ -157,8 +157,7 @@ int actual_main(int argc, char *argv[])
 
     if ((err!=0)&&(err!=5))
     {
-        std::cout<<"Error loading mesh from file " << meshFilename <<std::endl;
-        exit(0);
+        throw std::runtime_error("cannot load the mesh '" + meshFilename + "'");
     }
     std::cout<<"MESH NAME "<<meshFilename.c_str()<<std::endl;
     std::cout<<"Loaded "<<trimesh.vert.size()<<" vertices"<<std::endl;
